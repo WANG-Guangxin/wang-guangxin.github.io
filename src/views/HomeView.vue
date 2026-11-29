@@ -36,11 +36,11 @@ const highlights = [
     <section class="highlights">
       <div v-for="item in highlights" :key="item.title" class="card highlight-card">
         <div class="highlight-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path :d="item.icon" />
           </svg>
         </div>
-        <h3 class="highlight-title">{{ item.title }}</h3>
+        <h2 class="highlight-title">{{ item.title }}</h2>
         <p class="highlight-desc">{{ item.desc }}</p>
       </div>
     </section>
@@ -91,18 +91,18 @@ const highlights = [
   border-radius: var(--radius-sm);
   font-weight: 600;
   font-size: 0.92rem;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
   cursor: pointer;
 }
 
 .btn-primary {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .btn-primary:hover {
   background: var(--accent-hover);
-  color: #fff;
+  color: var(--on-accent);
   transform: translateY(-1px);
   box-shadow: var(--shadow-md);
 }

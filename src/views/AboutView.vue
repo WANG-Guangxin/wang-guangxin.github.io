@@ -138,7 +138,7 @@ const work = [
 
 @keyframes pulse {
   0%, 100% { box-shadow: 0 0 0 2px var(--success); }
-  50% { box-shadow: 0 0 0 6px rgba(74, 222, 128, 0.2); }
+  50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--success) 20%, transparent); }
 }
 
 .timeline-card {
@@ -164,8 +164,8 @@ const work = [
   font-weight: 700;
   padding: 2px 8px;
   border-radius: 999px;
-  background: rgba(74, 222, 128, 0.15);
-  color: var(--success);
+  background: color-mix(in srgb, var(--success) 15%, transparent);
+  color: var(--success-on);
   vertical-align: middle;
   margin-left: 6px;
 }

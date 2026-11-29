@@ -64,19 +64,21 @@ const publications = [
 ]
 
 const openBib = ref({})
+const copied = ref({})
 
-function toggleBib(index) {
-  openBib.value[index] = !openBib.value[index]
+function toggleBib(key) {
+  openBib.value[key] = !openBib.value[key]
 }
 
-function copyBib(bibtex, index) {
-  navigator.clipboard.writeText(bibtex)
-  openBib.value[index] = true
-  // 简单反馈
-  const btn = document.querySelector(`[data-copy="${index}"]`)
-  if (btn) {
-    btn.textContent = 'Copied!'
-    setTimeout(() => (btn.textContent = 'Copy'), 1500)
+async function copyBib(text, key) {
+  try {
+    await navigator.clipboard.writeText(text)
+    copied.value[key] = true
+    setTimeout(() => {
+      copied.value[key] = false
+    }, 1500)
+  } catch (e) {
+    // 非安全上下文（如 file://）中剪贴板不可用，静默忽略
   }
 }
 </script>
@@ -101,14 +103,17 @@ function copyBib(bibtex, index) {
           <p class="pub-venue">{{ pub.venue }} · {{ pub.year }}</p>
           <div class="pub-actions">
             <a class="btn btn-sm btn-primary" :href="pub.url" target="_blank" rel="noopener">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
               DOI
             </a>
-            <button class="btn btn-sm btn-outline" @click="toggleBib(i)" :data-copy="i">
-              {{ openBib[i] ? 'Hide BibTeX' : 'BibTeX' }}
+            <button class="btn btn-sm btn-outline" @click="toggleBib('paper-' + i)">
+              {{ openBib['paper-' + i] ? 'Hide BibTeX' : 'BibTeX' }}
+            </button>
+            <button class="btn btn-sm btn-outline" @click="copyBib(pub.bibtex, 'paper-' + i)">
+              {{ copied['paper-' + i] ? 'Copied!' : 'Copy' }}
             </button>
           </div>
-          <pre v-if="openBib[i]" class="bibtex"><code>{{ pub.bibtex }}</code></pre>
+          <pre v-if="openBib['paper-' + i]" class="bibtex"><code>{{ pub.bibtex }}</code></pre>
         </article>
       </div>
     </section>
@@ -129,14 +134,17 @@ function copyBib(bibtex, index) {
           <p class="pub-venue">{{ pub.venue }} · {{ pub.year }}</p>
           <div class="pub-actions">
             <a class="btn btn-sm btn-primary" :href="pub.url" target="_blank" rel="noopener">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
               Link
             </a>
-            <button class="btn btn-sm btn-outline" @click="toggleBib(i + 100)">
-              {{ openBib[i + 100] ? 'Hide BibTeX' : 'BibTeX' }}
+            <button class="btn btn-sm btn-outline" @click="toggleBib('patent-' + i)">
+              {{ openBib['patent-' + i] ? 'Hide BibTeX' : 'BibTeX' }}
+            </button>
+            <button class="btn btn-sm btn-outline" @click="copyBib(pub.bibtex, 'patent-' + i)">
+              {{ copied['patent-' + i] ? 'Copied!' : 'Copy' }}
             </button>
           </div>
-          <pre v-if="openBib[i + 100]" class="bibtex"><code>{{ pub.bibtex }}</code></pre>
+          <pre v-if="openBib['patent-' + i]" class="bibtex"><code>{{ pub.bibtex }}</code></pre>
         </article>
       </div>
     </section>
@@ -187,8 +195,8 @@ function copyBib(bibtex, index) {
 }
 
 .pub-badge-patent {
-  background: rgba(217, 119, 6, 0.12);
-  color: var(--warning);
+  background: color-mix(in srgb, var(--warning) 10%, transparent);
+  color: var(--warning-on);
 }
 
 .pub-title {
@@ -221,6 +229,7 @@ function copyBib(bibtex, index) {
 
 .pub-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
 }
 
@@ -232,7 +241,7 @@ function copyBib(bibtex, index) {
   border-radius: var(--radius-sm);
   font-weight: 600;
   font-size: 0.85rem;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
   cursor: pointer;
   border: none;
   font-family: inherit;
@@ -245,12 +254,12 @@ function copyBib(bibtex, index) {
 
 .btn-primary {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .btn-primary:hover {
   background: var(--accent-hover);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .btn-outline {

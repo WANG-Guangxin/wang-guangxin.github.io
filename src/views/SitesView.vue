@@ -69,7 +69,7 @@ onMounted(async () => {
         >
           <div class="site-head">
             <span class="status-dot" :class="site.up ? 'up' : 'down'"></span>
-            <h3 class="site-name">{{ site.name }}</h3>
+            <h2 class="site-name">{{ site.name }}</h2>
             <span class="status-text" :class="site.up ? 'up' : 'down'">
               {{ site.up ? 'Online' : 'Offline' }}
             </span>
@@ -145,7 +145,7 @@ onMounted(async () => {
   gap: 10px;
   padding: 20px;
   color: var(--text);
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
 }
 
 .site-card:hover {
@@ -169,12 +169,12 @@ onMounted(async () => {
 
 .status-dot.up {
   background: var(--success);
-  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.2);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--success) 20%, transparent);
 }
 
 .status-dot.down {
   background: var(--danger);
-  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.2);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 20%, transparent);
 }
 
 .site-name {
@@ -191,13 +191,13 @@ onMounted(async () => {
 }
 
 .status-text.up {
-  color: var(--success);
-  background: rgba(74, 222, 128, 0.12);
+  color: var(--success-on);
+  background: color-mix(in srgb, var(--success) 10%, transparent);
 }
 
 .status-text.down {
-  color: var(--danger);
-  background: rgba(248, 113, 113, 0.12);
+  color: var(--danger-on);
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
 }
 
 .site-url {
@@ -249,9 +249,9 @@ onMounted(async () => {
   font-weight: 700;
 }
 
-.stat-value.success { color: var(--success); }
-.stat-value.warning { color: var(--warning); }
-.stat-value.danger { color: var(--danger); }
+.stat-value.success { color: var(--success-on); }
+.stat-value.warning { color: var(--warning-on); }
+.stat-value.danger { color: var(--danger-on); }
 .stat-value.info { color: var(--accent); }
 .stat-value.muted { color: var(--text-muted); }
 

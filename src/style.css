@@ -1,18 +1,24 @@
 :root {
+  color-scheme: light;
+
   /* Light theme */
   --bg: #f8f9fb;
   --bg-card: #ffffff;
   --bg-hover: #f1f3f7;
   --text: #1a1d23;
-  --text-secondary: #5b6472;
-  --text-muted: #8a93a3;
+  --text-secondary: #475569;
+  --text-muted: #6b7280;
   --border: #e4e8ef;
   --accent: #2563eb;
   --accent-hover: #1d4ed8;
+  --on-accent: #ffffff;
   --accent-soft: rgba(37, 99, 235, 0.08);
   --success: #16a34a;
+  --success-on: #166534;
   --warning: #d97706;
+  --warning-on: #92400e;
   --danger: #dc2626;
+  --danger-on: #b91c1c;
   --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.04);
   --shadow-md: 0 4px 12px rgba(16, 24, 40, 0.06);
   --shadow-lg: 0 12px 32px rgba(16, 24, 40, 0.1);
@@ -23,19 +29,25 @@
 }
 
 .dark {
+  color-scheme: dark;
+
   --bg: #0f1117;
   --bg-card: #171a21;
   --bg-hover: #1f232d;
   --text: #e6e8ee;
   --text-secondary: #a0a8b8;
-  --text-muted: #6b7280;
+  --text-muted: #8b93a3;
   --border: #2a2f3a;
   --accent: #60a5fa;
   --accent-hover: #93c5fd;
+  --on-accent: #0b1220;
   --accent-soft: rgba(96, 165, 250, 0.1);
   --success: #4ade80;
+  --success-on: #4ade80;
   --warning: #fbbf24;
+  --warning-on: #fbbf24;
   --danger: #f87171;
+  --danger-on: #f87171;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
   --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
@@ -70,6 +82,12 @@ a:hover {
   color: var(--accent-hover);
 }
 
+/* 键盘焦点环：所有可交互元素共用，避免只剩 UA 默认环 */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 /* Layout */
 .app-shell {
   min-height: 100vh;
@@ -102,6 +120,8 @@ a:hover {
   font-size: 1.1rem;
   color: var(--text);
   letter-spacing: -0.02em;
+  white-space: nowrap;
+  flex: 0 0 auto;
 }
 
 .site-logo:hover {
@@ -110,17 +130,18 @@ a:hover {
 
 .theme-toggle {
   margin-left: auto;
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--bg-card);
   color: var(--text-secondary);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .theme-toggle:hover {
@@ -200,31 +221,59 @@ a:hover {
   margin-bottom: 24px;
 }
 
-/* Responsive */
+/* Responsive：窄屏把导航拆成两行，避免挤压与横向溢出 */
 @media (max-width: 768px) {
-  .main-container {
-    grid-template-columns: 1fr;
-    padding: 20px 16px;
-  }
-
   .nav-container {
-    padding: 0 16px;
-    gap: 12px;
+    flex-wrap: wrap;
+    height: auto;
+    padding: 10px 16px 8px;
+    gap: 8px 12px;
   }
 
   .site-logo {
     font-size: 1rem;
   }
 
+  .nav-menu {
+    flex: 1 1 100%;
+    order: 3;
+    flex-wrap: wrap;
+    gap: 2px;
+    min-width: 0;
+  }
+
   .nav-menu a {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
     padding: 8px 10px;
-    font-size: 0.88rem;
+    font-size: 0.9rem;
+  }
+
+  .main-container {
+    grid-template-columns: 1fr;
+    padding: 20px 16px;
   }
 }
 
 @media (max-width: 480px) {
   .nav-menu a {
     padding: 8px 8px;
-    font-size: 0.82rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* 尊重系统「减少动态效果」设置 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

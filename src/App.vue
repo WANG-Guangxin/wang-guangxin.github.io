@@ -28,21 +28,29 @@ function navigate(view) {
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
+const themeColor = dark => (dark ? '#0f1117' : '#f8f9fb')
+
+function applyTheme(dark) {
+  darkMode.value = dark
+  document.documentElement.classList.toggle('dark', dark)
+  const meta = document.querySelector('meta[name="theme-color"]')
+  if (meta) meta.setAttribute('content', themeColor(dark))
+  try {
+    localStorage.setItem('theme', dark ? 'dark' : 'light')
+  } catch (e) {}
+}
+
 function toggleDark() {
-  darkMode.value = !darkMode.value
-  document.documentElement.classList.toggle('dark', darkMode.value)
-  localStorage.setItem('theme', darkMode.value ? 'dark' : 'light')
+  applyTheme(!darkMode.value)
 }
 
 onMounted(() => {
   parseHash()
   window.addEventListener('hashchange', parseHash)
-  // 恢复主题偏好
-  const saved = localStorage.getItem('theme')
-  if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-    darkMode.value = true
-    document.documentElement.classList.add('dark')
-  }
+  // 主题 class 已由 index.html 的首帧脚本写入，这里只做状态同步
+  darkMode.value = document.documentElement.classList.contains('dark')
+  const meta = document.querySelector('meta[name="theme-color"]')
+  if (meta) meta.setAttribute('content', themeColor(darkMode.value))
 })
 </script>
 
@@ -51,15 +59,20 @@ onMounted(() => {
     <header class="site-header">
       <nav class="nav-container">
         <a class="site-logo" href="#/" @click="navigate('home')">Guangxin Wang</a>
-        <button class="theme-toggle" @click="toggleDark" :aria-label="darkMode ? 'Switch to light mode' : 'Switch to dark mode'">
-          <svg v-if="!darkMode" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-          <svg v-else xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        <button
+          class="theme-toggle"
+          @click="toggleDark"
+          :aria-label="darkMode ? 'Switch to light mode' : 'Switch to dark mode'"
+          :aria-pressed="darkMode ? 'true' : 'false'"
+        >
+          <svg v-if="!darkMode" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg v-else xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
         </button>
         <ul class="nav-menu">
-          <li><a :class="{ active: currentView === 'home' }" href="#/" @click="navigate('home')">Home</a></li>
-          <li><a :class="{ active: currentView === 'publications' }" href="#/publications" @click="navigate('publications')">Publications</a></li>
-          <li><a :class="{ active: currentView === 'about' }" href="#/about" @click="navigate('about')">About</a></li>
-          <li><a :class="{ active: currentView === 'sites' }" href="#/sites" @click="navigate('sites')">Sites</a></li>
+          <li><a :class="{ active: currentView === 'home' }" href="#/" :aria-current="currentView === 'home' ? 'page' : undefined" @click="navigate('home')">Home</a></li>
+          <li><a :class="{ active: currentView === 'publications' }" href="#/publications" :aria-current="currentView === 'publications' ? 'page' : undefined" @click="navigate('publications')">Publications</a></li>
+          <li><a :class="{ active: currentView === 'about' }" href="#/about" :aria-current="currentView === 'about' ? 'page' : undefined" @click="navigate('about')">About</a></li>
+          <li><a :class="{ active: currentView === 'sites' }" href="#/sites" :aria-current="currentView === 'sites' ? 'page' : undefined" @click="navigate('sites')">Sites</a></li>
         </ul>
       </nav>
     </header>
