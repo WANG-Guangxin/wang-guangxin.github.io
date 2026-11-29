@@ -20,6 +20,7 @@ Personal academic homepage built with **Vue 3 + Vite**, deployed to GitHub Pages
 │   └── views/
 │       ├── HomeView.vue     # Home page
 │       ├── PublicationsView.vue  # Papers & patents
+│       ├── ProjectsView.vue  # Open-source projects
 │       ├── AboutView.vue    # Education & work timeline
 │       └── SitesView.vue    # Site status monitoring
 ├── static/                  # Static assets (copied to build output)

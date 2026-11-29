@@ -3,6 +3,7 @@ import { ref, onMounted } from 'vue'
 import SideCard from './components/SideCard.vue'
 import HomeView from './views/HomeView.vue'
 import PublicationsView from './views/PublicationsView.vue'
+import ProjectsView from './views/ProjectsView.vue'
 import AboutView from './views/AboutView.vue'
 import SitesView from './views/SitesView.vue'
 
@@ -13,6 +14,7 @@ const darkMode = ref(false)
 const routes = {
   '#/': 'home',
   '#/publications': 'publications',
+  '#/projects': 'projects',
   '#/about': 'about',
   '#/sites': 'sites',
 }
@@ -71,6 +73,7 @@ onMounted(() => {
         <ul class="nav-menu">
           <li><a :class="{ active: currentView === 'home' }" href="#/" :aria-current="currentView === 'home' ? 'page' : undefined" @click="navigate('home')">Home</a></li>
           <li><a :class="{ active: currentView === 'publications' }" href="#/publications" :aria-current="currentView === 'publications' ? 'page' : undefined" @click="navigate('publications')">Publications</a></li>
+          <li><a :class="{ active: currentView === 'projects' }" href="#/projects" :aria-current="currentView === 'projects' ? 'page' : undefined" @click="navigate('projects')">Projects</a></li>
           <li><a :class="{ active: currentView === 'about' }" href="#/about" :aria-current="currentView === 'about' ? 'page' : undefined" @click="navigate('about')">About</a></li>
           <li><a :class="{ active: currentView === 'sites' }" href="#/sites" :aria-current="currentView === 'sites' ? 'page' : undefined" @click="navigate('sites')">Sites</a></li>
         </ul>
@@ -82,6 +85,7 @@ onMounted(() => {
       <div class="content-area">
         <HomeView v-if="currentView === 'home'" />
         <PublicationsView v-else-if="currentView === 'publications'" />
+        <ProjectsView v-else-if="currentView === 'projects'" />
         <AboutView v-else-if="currentView === 'about'" />
         <SitesView v-else />
       </div>

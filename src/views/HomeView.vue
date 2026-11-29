@@ -29,6 +29,7 @@ const highlights = [
       </p>
       <div class="hero-actions">
         <a href="#/publications" class="btn btn-primary">View Publications</a>
+        <a href="#/projects" class="btn btn-outline">View Projects</a>
         <a href="#/about" class="btn btn-outline">About Me</a>
       </div>
     </section>
