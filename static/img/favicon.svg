@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      text { fill: #ffffff; stroke: #ffffff; }
+    }
+  </style>
+  <text x="32" y="32" text-anchor="middle" dominant-baseline="central"
+        font-family="'Ubuntu Sans','Ubuntu','DejaVu Sans','FreeSans',sans-serif"
+        font-weight="700" font-size="24.5"
+        fill="#2563eb" stroke="#2563eb" stroke-width="1.5">WGX</text>
+</svg>
