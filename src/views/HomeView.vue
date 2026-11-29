@@ -28,9 +28,9 @@ const highlights = [
         with a research background in underwater image enhancement and deep learning.
       </p>
       <div class="hero-actions">
-        <a href="#/publications" class="btn btn-primary">View Publications</a>
-        <a href="#/projects" class="btn btn-outline">View Projects</a>
-        <a href="#/about" class="btn btn-outline">About Me</a>
+        <a href="#/publications" class="btn btn-soft">View Publications</a>
+        <a href="#/projects" class="btn btn-soft">View Projects</a>
+        <a href="#/about" class="btn btn-soft">About Me</a>
       </div>
     </section>
 
@@ -96,26 +96,17 @@ const highlights = [
   cursor: pointer;
 }
 
-.btn-primary {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-.btn-primary:hover {
-  background: var(--accent-hover);
-  color: var(--on-accent);
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-md);
-}
-
-.btn-outline {
-  border: 1px solid var(--border);
-  color: var(--text-secondary);
-}
-
-.btn-outline:hover {
-  border-color: var(--accent);
+.btn-soft {
+  background: var(--accent-soft);
   color: var(--accent);
+  border: 1px solid transparent;
+}
+
+.btn-soft:hover {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  color: var(--accent);
+  transform: translateY(-1px);
 }
 
 .highlights {
