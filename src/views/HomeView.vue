@@ -99,12 +99,12 @@ const highlights = [
 .btn-soft {
   background: var(--accent-soft);
   color: var(--accent);
-  border: 1px solid transparent;
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
 .btn-soft:hover {
   background: color-mix(in srgb, var(--accent) 16%, transparent);
-  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
   color: var(--accent);
   transform: translateY(-1px);
 }
