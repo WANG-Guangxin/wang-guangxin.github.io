@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-11-29 02:01:54",
-  "updated_at_cst": "2026-11-29 10:02:00",
+  "updated_at": "2026-11-29 15:31:54",
+  "updated_at_cst": "2026-11-29 15:31:58",
   "sites": [
     {
       "name": "Blog",
@@ -10,64 +10,8 @@
       ],
       "up": true,
       "ssl_days": 88,
-      "uptime_7d": 95.24,
-      "uptime_24h": 100.0
-    },
-    {
-      "name": "Opengrok",
-      "url": "https://opengrok.wgxls.eu.org:8443",
-      "badges": [
-        "China Friendly",
-        "Public Access"
-      ],
-      "up": true,
-      "ssl_days": 81,
       "uptime_7d": 100.0,
       "uptime_24h": 100.0
-    },
-    {
-      "name": "PDF Tool",
-      "url": "https://pdf.wgxls.eu.org:8443",
-      "badges": [
-        "Public Access"
-      ],
-      "up": false,
-      "ssl_days": null,
-      "uptime_7d": 0.0,
-      "uptime_24h": 0.0
-    },
-    {
-      "name": "Image Host",
-      "url": "https://image-host-wgx.pages.dev",
-      "badges": [
-        "Public Access"
-      ],
-      "up": true,
-      "ssl_days": 60,
-      "uptime_7d": 100.0,
-      "uptime_24h": 100.0
-    },
-    {
-      "name": "List",
-      "url": "https://list.wgxls.eu.org:8443",
-      "badges": [
-        "Public Access"
-      ],
-      "up": true,
-      "ssl_days": 81,
-      "uptime_7d": 100.0,
-      "uptime_24h": 100.0
-    },
-    {
-      "name": "phpMyAdmin",
-      "url": "https://pma.wgxls.eu.org:8443",
-      "badges": [
-        "Private"
-      ],
-      "up": false,
-      "ssl_days": null,
-      "uptime_7d": 0.0,
-      "uptime_24h": 0.0
     },
     {
       "name": "Lsky",

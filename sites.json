@@ -1,11 +1,6 @@
 {
   "sites": [
     { "name": "Blog", "url": "https://wgxls.site", "badges": ["Public Access"] },
-    { "name": "Opengrok", "url": "https://opengrok.wgxls.eu.org:8443", "badges": ["China Friendly", "Public Access"] },
-    { "name": "PDF Tool", "url": "https://pdf.wgxls.eu.org:8443", "badges": ["Public Access"] },
-    { "name": "Image Host", "url": "https://image-host-wgx.pages.dev", "badges": ["Public Access"] },
-    { "name": "List", "url": "https://list.wgxls.eu.org:8443", "badges": ["Public Access"] },
-    { "name": "phpMyAdmin", "url": "https://pma.wgxls.eu.org:8443", "badges": ["Private"] },
     { "name": "Lsky", "url": "https://lsky.wgxls.eu.org:8443", "badges": ["Public Access"] }
   ]
 }
