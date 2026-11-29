@@ -1,6 +1,6 @@
 {
   "sites": [
-    { "name": "Blog", "url": "https://wgxls.site", "badges": ["Public Access"] },
-    { "name": "Lsky", "url": "https://lsky.wgxls.eu.org:8443", "badges": ["Public Access"] }
+    { "name": "Blog", "url": "https://wgxls.site", "icon": "📝", "badges": ["Public Access"] },
+    { "name": "Lsky", "url": "https://lsky.wgxls.eu.org:8443", "icon": "🖼️", "badges": ["Public Access"] }
   ]
 }

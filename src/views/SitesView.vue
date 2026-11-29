@@ -26,6 +26,10 @@ function uptimeColor(pct) {
   return 'danger'
 }
 
+function siteIcon(site) {
+  return site.icon || '🌐'
+}
+
 onMounted(async () => {
   try {
     const res = await fetch('./sites-data.json')
@@ -67,39 +71,49 @@ onMounted(async () => {
           rel="noopener"
           class="card card--interactive site-card"
         >
-          <div class="site-head">
-            <span class="status-dot" :class="site.up ? 'up' : 'down'"></span>
-            <h2 class="site-name">{{ site.name }}</h2>
-            <span class="status-text" :class="site.up ? 'up' : 'down'">
-              {{ site.up ? 'Online' : 'Offline' }}
+          <div class="card-body">
+            <div class="card-head">
+              <span class="icon-tile site-icon" aria-hidden="true">{{ siteIcon(site) }}</span>
+              <h2 class="card-title">{{ site.name }}</h2>
+              <span class="card-meta">
+                <span class="status-dot" :class="site.up ? 'up' : 'down'"></span>
+                {{ site.up ? 'Online' : 'Offline' }}
+              </span>
+            </div>
+
+            <div class="card-tags">
+              <span v-for="b in site.badges" :key="b" class="chip">{{ b }}</span>
+            </div>
+
+            <div class="site-stats">
+              <div class="stat">
+                <span class="stat-label">Uptime 7d</span>
+                <span class="stat-value" :class="uptimeColor(site.uptime_7d)">
+                  {{ site.uptime_7d !== null ? site.uptime_7d + '%' : 'N/A' }}
+                </span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Uptime 24h</span>
+                <span class="stat-value" :class="uptimeColor(site.uptime_24h)">
+                  {{ site.uptime_24h !== null ? site.uptime_24h + '%' : 'N/A' }}
+                </span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">SSL</span>
+                <span class="stat-value" :class="sslColor(site.ssl_days)">
+                  {{ sslLabel(site.ssl_days) }}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <span class="card-id">{{ site.url.replace(/^https?:\/\//, '') }}</span>
+            <span class="card-actions" aria-hidden="true">
+              <span class="icon-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg>
+              </span>
             </span>
-          </div>
-
-          <p class="site-url">{{ site.url.replace(/^https?:\/\//, '') }}</p>
-
-          <div class="site-badges">
-            <span v-for="b in site.badges" :key="b" class="chip">{{ b }}</span>
-          </div>
-
-          <div class="site-stats">
-            <div class="stat">
-              <span class="stat-label">Uptime 7d</span>
-              <span class="stat-value" :class="uptimeColor(site.uptime_7d)">
-                {{ site.uptime_7d !== null ? site.uptime_7d + '%' : 'N/A' }}
-              </span>
-            </div>
-            <div class="stat">
-              <span class="stat-label">Uptime 24h</span>
-              <span class="stat-value" :class="uptimeColor(site.uptime_24h)">
-                {{ site.uptime_24h !== null ? site.uptime_24h + '%' : 'N/A' }}
-              </span>
-            </div>
-            <div class="stat">
-              <span class="stat-label">SSL</span>
-              <span class="stat-value" :class="sslColor(site.ssl_days)">
-                {{ sslLabel(site.ssl_days) }}
-              </span>
-            </div>
           </div>
         </a>
       </div>
@@ -129,16 +143,13 @@ onMounted(async () => {
 }
 
 .site-card {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
   color: var(--text);
 }
 
-.site-head {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.site-icon {
+  background: var(--accent-soft);
+  font-size: 20px;
+  line-height: 1;
 }
 
 .status-dot {
@@ -158,49 +169,10 @@ onMounted(async () => {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 20%, transparent);
 }
 
-.site-name {
-  font-size: 1.05rem;
-  font-weight: 700;
-  flex: 1;
-}
-
-.status-text {
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 2px 10px;
-  border-radius: 999px;
-}
-
-.status-text.up {
-  color: var(--success-on);
-  background: color-mix(in srgb, var(--success) 10%, transparent);
-}
-
-.status-text.down {
-  color: var(--danger-on);
-  background: color-mix(in srgb, var(--danger) 12%, transparent);
-}
-
-.site-url {
-  color: var(--text-muted);
-  font-size: 0.82rem;
-  font-family: var(--font-mono);
-  word-break: break-all;
-}
-
-.site-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
 .site-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
-  margin-top: 4px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
 }
 
 .stat {
@@ -210,7 +182,7 @@ onMounted(async () => {
 }
 
 .stat-label {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.03em;

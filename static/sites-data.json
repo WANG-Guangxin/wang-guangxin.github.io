@@ -1,9 +1,10 @@
 {
-  "updated_at": "2026-11-29 12:10:02",
-  "updated_at_cst": "2026-11-29 20:10:04",
+  "updated_at": "2026-11-29 20:35:07",
+  "updated_at_cst": "2026-11-29 20:35:11",
   "sites": [
     {
       "name": "Blog",
+      "icon": "📝",
       "url": "https://wgxls.site",
       "badges": [
         "Public Access"
@@ -15,6 +16,7 @@
     },
     {
       "name": "Lsky",
+      "icon": "🖼️",
       "url": "https://lsky.wgxls.eu.org:8443",
       "badges": [
         "Public Access"

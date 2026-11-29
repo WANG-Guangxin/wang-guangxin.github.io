@@ -200,6 +200,7 @@ def main():
 
         results.append({
             "name": site["name"],
+            "icon": site.get("icon", ""),
             "url": url,
             "badges": site.get("badges", []),
             "up": up,

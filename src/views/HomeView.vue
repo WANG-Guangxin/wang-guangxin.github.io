@@ -36,13 +36,17 @@ const highlights = [
 
     <section class="highlights">
       <div v-for="item in highlights" :key="item.title" class="card">
-        <div class="icon-tile highlight-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path :d="item.icon" />
-          </svg>
+        <div class="card-body">
+          <div class="card-head">
+            <span class="icon-tile highlight-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path :d="item.icon" />
+              </svg>
+            </span>
+            <h2 class="card-title">{{ item.title }}</h2>
+          </div>
+          <p class="card-text">{{ item.desc }}</p>
         </div>
-        <h2 class="highlight-title">{{ item.title }}</h2>
-        <p class="highlight-desc">{{ item.desc }}</p>
       </div>
     </section>
   </div>
@@ -97,17 +101,5 @@ const highlights = [
 .highlight-icon {
   background: var(--accent-soft);
   color: var(--accent);
-  margin-bottom: 14px;
-}
-
-.highlight-title {
-  font-size: 1.05rem;
-  font-weight: 700;
-  margin-bottom: 6px;
-}
-
-.highlight-desc {
-  color: var(--text-secondary);
-  font-size: 0.9rem;
 }
 </style>

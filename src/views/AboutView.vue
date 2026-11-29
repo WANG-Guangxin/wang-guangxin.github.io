@@ -43,15 +43,16 @@ const work = [
         <div v-for="item in education" :key="item.school" class="timeline-item">
           <div class="timeline-marker"></div>
           <div class="card">
-            <div class="timeline-head">
-              <div>
-                <h3 class="timeline-title">{{ item.school }}</h3>
-                <p class="timeline-period">{{ item.period }}</p>
+            <div class="card-body">
+              <div class="card-head">
+                <span class="icon-tile timeline-icon" aria-hidden="true">🎓</span>
+                <h3 class="card-title">{{ item.school }}</h3>
+                <span class="card-meta">{{ item.period }}</span>
               </div>
-            </div>
-            <p class="timeline-degree">{{ item.degree }}</p>
-            <div class="tag-list">
-              <span v-for="m in item.majors" :key="m" class="chip chip-accent">{{ m }}</span>
+              <p class="timeline-role">{{ item.degree }}</p>
+              <div class="card-tags">
+                <span v-for="m in item.majors" :key="m" class="chip chip-accent">{{ m }}</span>
+              </div>
             </div>
           </div>
         </div>
@@ -64,18 +65,19 @@ const work = [
         <div v-for="item in work" :key="item.company" class="timeline-item">
           <div class="timeline-marker" :class="{ current: item.current }"></div>
           <div class="card">
-            <div class="timeline-head">
-              <div>
-                <h3 class="timeline-title">
+            <div class="card-body">
+              <div class="card-head">
+                <span class="icon-tile timeline-icon" aria-hidden="true">💼</span>
+                <h3 class="card-title">
                   {{ item.company }}
-                  <span v-if="item.current" class="chip chip-success badge current-badge">Current</span>
+                  <span v-if="item.current" class="chip chip-success badge">Current</span>
                 </h3>
-                <p class="timeline-period">{{ item.period }}</p>
+                <span class="card-meta">{{ item.period }}</span>
               </div>
+              <p class="timeline-role">{{ item.position }}</p>
+              <p class="timeline-lang">Language: {{ item.language }}</p>
+              <p class="card-text">{{ item.description }}</p>
             </div>
-            <p class="timeline-position">{{ item.position }}</p>
-            <p class="timeline-lang">Language: {{ item.language }}</p>
-            <p class="timeline-desc">{{ item.description }}</p>
           </div>
         </div>
       </div>
@@ -134,50 +136,26 @@ const work = [
 }
 
 
-.timeline-head {
-  margin-bottom: 10px;
-}
-
-.timeline-title {
-  font-size: 1.1rem;
-  font-weight: 700;
-}
-
-.current-badge {
+.card-title .chip {
   vertical-align: middle;
   margin-left: 6px;
 }
 
-.timeline-period {
-  color: var(--text-muted);
-  font-size: 0.85rem;
+.timeline-icon {
+  background: var(--accent-soft);
+  font-size: 20px;
+  line-height: 1;
 }
 
-.timeline-degree,
-.timeline-position {
-  font-weight: 600;
+.timeline-role {
   color: var(--text-secondary);
-  margin-bottom: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
 .timeline-lang {
-  font-size: 0.85rem;
   color: var(--text-muted);
-  margin-bottom: 8px;
+  font-size: 0.8rem;
 }
-
-.timeline-desc {
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-  font-style: italic;
-}
-
-.tag-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
-}
-
 
 </style>

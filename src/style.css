@@ -205,14 +205,112 @@ a:hover {
   font-size: 0.8rem;
 }
 
-/* Cards */
+/* Cards：外壳 + 头部 + 内容 + 可选页脚，全站卡片共用这套结构 */
 .card {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 24px;
+  padding: 0;
   box-shadow: var(--shadow-sm);
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.card-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+.card-title a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  color: var(--text);
+}
+
+.card-title a:hover {
+  color: var(--accent);
+}
+
+.card-arrow {
+  flex: 0 0 auto;
+  opacity: 0.5;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.card-title a:hover .card-arrow {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+
+.card-meta {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.card-text {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.card-sub {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px 8px 20px;
+  border-top: 1px solid var(--border);
+}
+
+.card-id {
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-actions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 /* 只有真正可点击的卡片才给悬浮反馈；--card-hover-color 可覆盖强调色 */
@@ -226,7 +324,7 @@ a:hover {
   transform: translateY(-2px);
 }
 
-/* 图标磁贴：首页高亮卡与项目卡共用尺寸，配色各自定义 */
+/* 图标磁贴：首页高亮卡、项目卡共用尺寸，配色各自定义 */
 .icon-tile {
   flex: 0 0 auto;
   width: var(--tile);
@@ -235,6 +333,24 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+/* 页脚图标按钮（项目卡、站点卡、名片） */
+.icon-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: var(--text-muted);
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.icon-btn:hover {
+  color: var(--accent);
+  background: var(--bg-hover);
 }
 
 /* 区块标题（Publications / About 共用） */

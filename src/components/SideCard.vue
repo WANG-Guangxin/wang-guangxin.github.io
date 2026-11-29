@@ -20,12 +20,12 @@ const strokeIcons = new Set(['blog', 'mail'])
 <template>
   <aside class="side-card">
     <div class="card profile-card">
-      <div class="avatar-wrap">
+      <div class="card-body profile-body">
         <img class="avatar" src="/img/avatar_rmbg.png" alt="Guangxin Wang avatar" />
+        <p class="profile-name">Guangxin Wang</p>
+        <p class="profile-bio">Embedded System Engineer</p>
       </div>
-      <p class="profile-name">Guangxin Wang</p>
-      <p class="profile-bio">Embedded System Engineer</p>
-      <div class="social-links">
+      <div class="card-footer profile-footer">
         <a
           v-for="link in socialLinks"
           :key="link.label"
@@ -34,7 +34,7 @@ const strokeIcons = new Set(['blog', 'mail'])
           :aria-label="link.label"
           target="_blank"
           rel="noopener"
-          class="social-link"
+          class="icon-btn"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -64,64 +64,39 @@ const strokeIcons = new Set(['blog', 'mail'])
   align-self: start;
 }
 
-.profile-card {
+.profile-body {
+  align-items: center;
+  gap: 6px;
+  padding: 24px 20px;
   text-align: center;
-  padding: 32px 24px;
-}
-
-.avatar-wrap {
-  width: 120px;
-  height: 120px;
-  margin: 0 auto 16px;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 3px solid var(--accent-soft);
-  box-shadow: var(--shadow-md);
 }
 
 .avatar {
-  width: 100%;
-  height: 100%;
+  width: 104px;
+  height: 104px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  border: 3px solid var(--accent-soft);
+  box-shadow: var(--shadow-md);
   object-fit: cover;
   display: block;
 }
 
 .profile-name {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 
 .profile-bio {
   color: var(--text-secondary);
-  font-size: 0.9rem;
-  margin-top: 4px;
+  font-size: 0.85rem;
 }
 
-.social-links {
-  display: flex;
+.profile-footer {
   justify-content: center;
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.social-link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1px solid var(--border);
-  color: var(--text-secondary);
-  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
-}
-
-.social-link:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  transform: translateY(-2px);
+  gap: 8px;
+  padding: 10px;
 }
 
 @media (max-width: 768px) {

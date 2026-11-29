@@ -35,18 +35,38 @@ Personal academic homepage built with **Vue 3 + Vite**, deployed to GitHub Pages
 
 ## Design System
 
-Shared primitives live in `src/style.css` (per-page layout stays in each view):
+Every card on the site is built from the same shell, so pages only decide *what* goes inside
+(per-page layout stays in each view):
+
+```text
+.card                       surface: 12px radius · 1px border · --shadow-sm · no padding
+└─ .card-body               content: 20px padding · 12px vertical rhythm
+   ├─ .card-head            [.icon-tile] .card-title  ···  .card-meta
+   ├─ .card-text/.card-sub  body copy / secondary line
+   └─ .card-tags            .chip row
+└─ .card-footer             identity (.card-id) + actions (.card-actions, .icon-btn)
+```
 
 | Class | Use |
 |---|---|
-| `.card` | Surface: 24px padding, 12px radius, 1px border, `--shadow-sm` |
-| `.card--interactive` | Add only when the whole card is clickable — hover lifts, border turns `--card-hover-color` (defaults to `--accent`) |
-| `.icon-tile` | 40×40 icon tile, `--tile-radius`; background/color set by the owning component |
-| `.section-title` | Section heading with accent underline (Publications, About) |
-| `.btn` | Base button; variants: `.btn-primary` (one main action per card), `.btn-soft` (peer actions), `.btn-outline` (secondary), `.btn-sm` |
+| `.card` | Card shell (no padding; put content in `.card-body`) |
+| `.card-body` | Content area: 20px padding, 12px gap |
+| `.card-head` | Head row: icon tile + title + right-hand meta |
+| `.card-title` / `.card-arrow` | Card title (linkable) and its ↗ arrow |
+| `.card-meta` | Right-hand micro text: year, language, status, period |
+| `.card-text` / `.card-sub` | Body copy / secondary line |
+| `.card-tags` | Chip row |
+| `.card-footer` | Footer strip: identity on the left, actions on the right. Omit it when a card has neither (e.g. timeline entries) |
+| `.card-id` | Monospace footer identity (repo slug, domain) |
+| `.card-actions` / `.icon-btn` | Footer actions and 32px icon buttons |
+| `.icon-tile` | 40×40 icon tile (`--tile`, `--tile-radius`); colors set by the component |
+| `.card--interactive` | Add only when the whole card is clickable: hover lift + `--card-hover-color` border |
+| `.section-title` | Section heading with accent underline |
+| `.btn` | Base button; `.btn-primary` (one main action per card), `.btn-soft` (peer actions), `.btn-outline` (secondary), `.btn-sm` |
 | `.chip` / `.chip-accent` / `.chip-success` | Pill labels; add `.badge` for uppercase micro-labels, `.badge-warning` for patents |
 
-Tokens: colors, `--radius`, `--radius-sm`, `--tile`, `--tile-radius`, shadows — defined in `:root` and overridden under `.dark`.
+Tokens: colors, `--radius`, `--radius-sm`, `--tile`, `--tile-radius`, shadows — defined in `:root`
+and overridden under `.dark`.
 
 ## Development
 
