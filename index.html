@@ -2,13 +2,29 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="./img/favicon.png" />
+    <link rel="icon" type="image/png" href="./img/favicon.png" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/png" href="./img/favicon-dark.png" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="./img/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="author" content="Guangxin Wang" />
     <meta name="description" content="Guangxin Wang - Embedded System Engineer. Personal academic homepage with publications, education and work experience." />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f8f9fb" />
     <title>Guangxin Wang</title>
-    <script type="module" crossorigin src="./assets/index-CpcBwTkR.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Dy53cWDj.css">
+    <script>
+      // 首帧前决定主题，避免深色偏好用户看到白色闪屏
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var dark = saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (dark) document.documentElement.classList.add('dark');
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta && dark) meta.setAttribute('content', '#0f1117');
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-DzA0_kIZ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C9X2jVu2.css">
   </head>
   <body>
     <div id="app"></div>
