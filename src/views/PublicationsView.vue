@@ -95,7 +95,7 @@ async function copyBib(text, key) {
           :key="pub.title"
           class="card pub-card"
         >
-          <div class="pub-badge">Paper</div>
+          <div class="chip chip-accent badge pub-badge">Paper</div>
           <h3 class="pub-title">
             <a :href="pub.url" target="_blank" rel="noopener">{{ pub.title }}</a>
           </h3>
@@ -126,7 +126,7 @@ async function copyBib(text, key) {
           :key="pub.title"
           class="card pub-card"
         >
-          <div class="pub-badge pub-badge-patent">Patent</div>
+          <div class="chip chip-accent badge badge-warning pub-badge">Patent</div>
           <h3 class="pub-title">
             <a :href="pub.url" target="_blank" rel="noopener">{{ pub.title }}</a>
           </h3>
@@ -158,14 +158,6 @@ async function copyBib(text, key) {
   gap: 32px;
 }
 
-.section-title {
-  font-size: 1.3rem;
-  font-weight: 700;
-  margin-bottom: 16px;
-  padding-bottom: 8px;
-  border-bottom: 2px solid var(--accent-soft);
-}
-
 .pub-list {
   display: flex;
   flex-direction: column;
@@ -177,26 +169,9 @@ async function copyBib(text, key) {
   padding: 24px;
 }
 
-.pub-card:hover {
-  box-shadow: var(--shadow-md);
-}
 
 .pub-badge {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
   margin-bottom: 10px;
-}
-
-.pub-badge-patent {
-  background: color-mix(in srgb, var(--warning) 10%, transparent);
-  color: var(--warning-on);
 }
 
 .pub-title {
@@ -233,45 +208,6 @@ async function copyBib(text, key) {
   gap: 10px;
 }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 16px;
-  border-radius: var(--radius-sm);
-  font-weight: 600;
-  font-size: 0.85rem;
-  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
-  cursor: pointer;
-  border: none;
-  font-family: inherit;
-}
-
-.btn-sm {
-  padding: 6px 12px;
-  font-size: 0.8rem;
-}
-
-.btn-primary {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-.btn-primary:hover {
-  background: var(--accent-hover);
-  color: var(--on-accent);
-}
-
-.btn-outline {
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--text-secondary);
-}
-
-.btn-outline:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
 
 .bibtex {
   margin-top: 16px;

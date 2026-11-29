@@ -54,7 +54,7 @@ onMounted(async () => {
 
     <template v-else>
       <div class="update-info">
-        <span class="update-badge">Last updated</span>
+        <span class="chip chip-accent badge">Last updated</span>
         <span>{{ data.updated_at_cst }} (CST)</span>
       </div>
 
@@ -65,7 +65,7 @@ onMounted(async () => {
           :href="site.url"
           target="_blank"
           rel="noopener"
-          class="card site-card"
+          class="card card--interactive site-card"
         >
           <div class="site-head">
             <span class="status-dot" :class="site.up ? 'up' : 'down'"></span>
@@ -78,7 +78,7 @@ onMounted(async () => {
           <p class="site-url">{{ site.url.replace(/^https?:\/\//, '') }}</p>
 
           <div class="site-badges">
-            <span v-for="b in site.badges" :key="b" class="site-badge">{{ b }}</span>
+            <span v-for="b in site.badges" :key="b" class="chip">{{ b }}</span>
           </div>
 
           <div class="site-stats">
@@ -122,17 +122,6 @@ onMounted(async () => {
   font-size: 0.9rem;
 }
 
-.update-badge {
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-
 .sites-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -143,15 +132,7 @@ onMounted(async () => {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 20px;
   color: var(--text);
-  transition: color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
-}
-
-.site-card:hover {
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
-  border-color: var(--accent);
 }
 
 .site-head {
@@ -211,15 +192,6 @@ onMounted(async () => {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-}
-
-.site-badge {
-  font-size: 0.7rem;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--bg-hover);
-  color: var(--text-secondary);
-  border: 1px solid var(--border);
 }
 
 .site-stats {

@@ -66,12 +66,12 @@ const urlOf = project => `https://github.com/${repoOf(project)}`
       <article
         v-for="project in projects"
         :key="project.name"
-        class="project-card"
+        class="card card--interactive project-card"
         :style="{ '--p-light': project.accent.light, '--p-dark': project.accent.dark }"
       >
         <div class="project-body">
           <div class="project-head">
-            <span class="project-emoji" aria-hidden="true">{{ project.emoji }}</span>
+            <span class="icon-tile project-emoji" aria-hidden="true">{{ project.emoji }}</span>
             <h2 class="project-title">
               <a :href="urlOf(project)" target="_blank" rel="noopener">
                 <span class="project-name">{{ project.name }}</span>
@@ -136,20 +136,14 @@ const urlOf = project => `https://github.com/${repoOf(project)}`
 /* 每张卡自带品牌色：图标磁贴、左上角微光、悬停描边都从这里取色 */
 .project-card {
   --p: light-dark(var(--p-light), var(--p-dark));
+  --card-hover-color: color-mix(in srgb, var(--p) 40%, var(--border));
   display: flex;
   flex-direction: column;
+  padding: 0;
   background:
     radial-gradient(240px at 0% 0%, color-mix(in srgb, var(--p) 9%, transparent), transparent 72%),
     var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
   overflow: hidden;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.project-card:hover {
-  border-color: color-mix(in srgb, var(--p) 40%, var(--border));
-  box-shadow: var(--shadow-md);
 }
 
 .project-body {
@@ -167,13 +161,6 @@ const urlOf = project => `https://github.com/${repoOf(project)}`
 }
 
 .project-emoji {
-  flex: 0 0 auto;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   font-size: 20px;
   line-height: 1;
   background: color-mix(in srgb, var(--p) 11%, transparent);

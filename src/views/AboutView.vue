@@ -42,7 +42,7 @@ const work = [
       <div class="timeline">
         <div v-for="item in education" :key="item.school" class="timeline-item">
           <div class="timeline-marker"></div>
-          <div class="card timeline-card">
+          <div class="card">
             <div class="timeline-head">
               <div>
                 <h3 class="timeline-title">{{ item.school }}</h3>
@@ -51,7 +51,7 @@ const work = [
             </div>
             <p class="timeline-degree">{{ item.degree }}</p>
             <div class="tag-list">
-              <span v-for="m in item.majors" :key="m" class="tag">{{ m }}</span>
+              <span v-for="m in item.majors" :key="m" class="chip chip-accent">{{ m }}</span>
             </div>
           </div>
         </div>
@@ -63,12 +63,12 @@ const work = [
       <div class="timeline">
         <div v-for="item in work" :key="item.company" class="timeline-item">
           <div class="timeline-marker" :class="{ current: item.current }"></div>
-          <div class="card timeline-card">
+          <div class="card">
             <div class="timeline-head">
               <div>
                 <h3 class="timeline-title">
                   {{ item.company }}
-                  <span v-if="item.current" class="current-badge">Current</span>
+                  <span v-if="item.current" class="chip chip-success badge current-badge">Current</span>
                 </h3>
                 <p class="timeline-period">{{ item.period }}</p>
               </div>
@@ -88,14 +88,6 @@ const work = [
   display: flex;
   flex-direction: column;
   gap: 40px;
-}
-
-.section-title {
-  font-size: 1.3rem;
-  font-weight: 700;
-  margin-bottom: 20px;
-  padding-bottom: 8px;
-  border-bottom: 2px solid var(--accent-soft);
 }
 
 .timeline {
@@ -141,13 +133,6 @@ const work = [
   50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--success) 20%, transparent); }
 }
 
-.timeline-card {
-  padding: 20px 24px;
-}
-
-.timeline-card:hover {
-  box-shadow: var(--shadow-md);
-}
 
 .timeline-head {
   margin-bottom: 10px;
@@ -159,13 +144,6 @@ const work = [
 }
 
 .current-badge {
-  display: inline-block;
-  font-size: 0.68rem;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--success) 15%, transparent);
-  color: var(--success-on);
   vertical-align: middle;
   margin-left: 6px;
 }
@@ -201,12 +179,5 @@ const work = [
   margin-top: 10px;
 }
 
-.tag {
-  font-size: 0.78rem;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-weight: 500;
-}
+
 </style>

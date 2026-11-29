@@ -33,6 +33,21 @@ Personal academic homepage built with **Vue 3 + Vite**, deployed to GitHub Pages
 └── vite.config.js
 ```
 
+## Design System
+
+Shared primitives live in `src/style.css` (per-page layout stays in each view):
+
+| Class | Use |
+|---|---|
+| `.card` | Surface: 24px padding, 12px radius, 1px border, `--shadow-sm` |
+| `.card--interactive` | Add only when the whole card is clickable — hover lifts, border turns `--card-hover-color` (defaults to `--accent`) |
+| `.icon-tile` | 40×40 icon tile, `--tile-radius`; background/color set by the owning component |
+| `.section-title` | Section heading with accent underline (Publications, About) |
+| `.btn` | Base button; variants: `.btn-primary` (one main action per card), `.btn-soft` (peer actions), `.btn-outline` (secondary), `.btn-sm` |
+| `.chip` / `.chip-accent` / `.chip-success` | Pill labels; add `.badge` for uppercase micro-labels, `.badge-warning` for patents |
+
+Tokens: colors, `--radius`, `--radius-sm`, `--tile`, `--tile-radius`, shadows — defined in `:root` and overridden under `.dark`.
+
 ## Development
 
 ```bash

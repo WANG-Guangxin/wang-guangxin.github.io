@@ -35,9 +35,9 @@ const highlights = [
     </section>
 
     <section class="highlights">
-      <div v-for="item in highlights" :key="item.title" class="card highlight-card">
-        <div class="highlight-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <div v-for="item in highlights" :key="item.title" class="card">
+        <div class="icon-tile highlight-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path :d="item.icon" />
           </svg>
         </div>
@@ -86,28 +86,6 @@ const highlights = [
   flex-wrap: wrap;
 }
 
-.btn {
-  display: inline-block;
-  padding: 10px 20px;
-  border-radius: var(--radius-sm);
-  font-weight: 600;
-  font-size: 0.92rem;
-  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-  cursor: pointer;
-}
-
-.btn-soft {
-  background: var(--accent-soft);
-  color: var(--accent);
-  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
-}
-
-.btn-soft:hover {
-  background: color-mix(in srgb, var(--accent) 16%, transparent);
-  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
-  color: var(--accent);
-  transform: translateY(-1px);
-}
 
 .highlights {
   display: grid;
@@ -115,24 +93,10 @@ const highlights = [
   gap: 16px;
 }
 
-.highlight-card {
-  padding: 24px;
-}
-
-.highlight-card:hover {
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
-}
 
 .highlight-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-sm);
   background: var(--accent-soft);
   color: var(--accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
   margin-bottom: 14px;
 }
 
