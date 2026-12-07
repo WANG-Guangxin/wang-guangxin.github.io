@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-07 01:34:54",
-  "updated_at_cst": "2026-12-07 09:34:56",
+  "updated_at": "2026-12-07 01:39:59",
+  "updated_at_cst": "2026-12-07 09:40:01",
   "sites": [
     {
       "name": "Blog",
@@ -10,7 +10,7 @@
         "Public Access"
       ],
       "up": true,
-      "ssl_days": 81,
+      "ssl_days": 80,
       "uptime_7d": 100.0,
       "uptime_24h": 100.0
     },
@@ -23,7 +23,7 @@
       ],
       "up": true,
       "ssl_days": 73,
-      "uptime_7d": 95.83,
+      "uptime_7d": 95.89,
       "uptime_24h": 100.0
     }
   ]
