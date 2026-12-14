@@ -1,6 +1,8 @@
 {
   "sites": [
     { "name": "Blog", "url": "https://wgxls.site", "icon": "📝", "badges": ["Public Access"] },
-    { "name": "Lsky", "url": "https://lsky.wgxls.eu.org:8443", "icon": "🖼️", "badges": ["Public Access"] }
+    { "name": "Lsky", "url": "https://lsky.wgxls.eu.org:8443", "icon": "🖼️", "badges": ["Public Access"] },
+    { "name": "dlwlrma", "url": "https://wang-guangxin.github.io/dlwlrma/", "icon": "📷", "badges": ["Archive", "Public Access"] },
+    { "name": "Linux 中国", "url": "https://linuxcn.pages.dev", "icon": "🐧", "badges": ["Archive", "Public Access"] }
   ]
 }

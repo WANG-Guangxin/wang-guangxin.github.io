@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-14 06:52:36",
-  "updated_at_cst": "2026-12-14 14:52:38",
+  "updated_at": "2026-12-14 20:56:20",
+  "updated_at_cst": "2026-12-14 20:56:29",
   "sites": [
     {
       "name": "Blog",
@@ -23,6 +23,32 @@
       ],
       "up": true,
       "ssl_days": 66,
+      "uptime_7d": 100.0,
+      "uptime_24h": 100.0
+    },
+    {
+      "name": "dlwlrma",
+      "icon": "📷",
+      "url": "https://wang-guangxin.github.io/dlwlrma/",
+      "badges": [
+        "Archive",
+        "Public Access"
+      ],
+      "up": true,
+      "ssl_days": 74,
+      "uptime_7d": 100.0,
+      "uptime_24h": 100.0
+    },
+    {
+      "name": "Linux 中国",
+      "icon": "🐧",
+      "url": "https://linuxcn.pages.dev",
+      "badges": [
+        "Archive",
+        "Public Access"
+      ],
+      "up": true,
+      "ssl_days": 86,
       "uptime_7d": 100.0,
       "uptime_24h": 100.0
     }
