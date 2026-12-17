@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-17 14:37:20",
-  "updated_at_cst": "2026-12-17 22:37:22",
+  "updated_at": "2026-12-17 14:42:26",
+  "updated_at_cst": "2026-12-17 22:42:29",
   "sites": [
     {
       "name": "Blog",
@@ -23,8 +23,8 @@
       ],
       "up": true,
       "ssl_days": 63,
-      "uptime_7d": 98.63,
-      "uptime_24h": 93.75
+      "uptime_7d": 98.65,
+      "uptime_24h": 94.12
     },
     {
       "name": "dlwlrma",
