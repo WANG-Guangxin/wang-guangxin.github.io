@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-19 21:10:04",
-  "updated_at_cst": "2026-12-20 05:10:06",
+  "updated_at": "2026-12-20 00:02:50",
+  "updated_at_cst": "2026-12-20 08:02:52",
   "sites": [
     {
       "name": "Blog",
@@ -23,7 +23,7 @@
       ],
       "up": true,
       "ssl_days": 60,
-      "uptime_7d": 99.18,
+      "uptime_7d": 99.21,
       "uptime_24h": 100.0
     },
     {
@@ -35,7 +35,7 @@
         "Public Access"
       ],
       "up": true,
-      "ssl_days": 69,
+      "ssl_days": 68,
       "uptime_7d": 100.0,
       "uptime_24h": 100.0
     },
@@ -48,7 +48,7 @@
         "Public Access"
       ],
       "up": true,
-      "ssl_days": 69,
+      "ssl_days": 68,
       "uptime_7d": 100.0,
       "uptime_24h": 100.0
     }
