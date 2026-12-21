@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-21 17:13:00",
-  "updated_at_cst": "2026-12-22 01:13:02",
+  "updated_at": "2026-12-21 17:18:06",
+  "updated_at_cst": "2026-12-22 01:18:08",
   "sites": [
     {
       "name": "Blog",
@@ -37,7 +37,7 @@
       "up": true,
       "ssl_days": 67,
       "uptime_7d": 99.28,
-      "uptime_24h": 95.24
+      "uptime_24h": 95.45
     },
     {
       "name": "Linux 中国",
