@@ -3,6 +3,7 @@ const langColors = {
   Python: '#3572a5',
   JavaScript: '#f1e05a',
   'C++': '#f34b7d',
+  Rust: '#dea584',
 }
 
 // 描述里的 `反引号` 片段渲染成行内代码，避免使用 v-html
@@ -45,6 +46,14 @@ const projects = [
     accent: { light: '#d97706', dark: '#fbbf24' },
     description:
       'A Hexo plugin that gives every `<img>` an `onerror` fallback, so a broken image quietly switches to a backup URL. Supports prefix rewriting and a path-to-URL map.',
+  },
+  {
+    name: 'yiji',
+    lang: 'Rust',
+    emoji: '📝',
+    accent: { light: '#0d9488', dark: '#5eead4' },
+    description:
+      'A minimal notepad that translates as you write — a Rust desktop app that splits Markdown into paragraphs and streams each through any OpenAI-compatible model, keeping links, tables and code intact.',
   },
 ]
 
